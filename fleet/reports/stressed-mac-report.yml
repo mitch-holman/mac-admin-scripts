@@ -1,0 +1,15 @@
+# Fleet report (run every 15 to 60 minutes): evidence for "it's not the Wi-Fi".
+# Status: drafted. Next step: add Wi-Fi signal and the call app's memory use
+# so memory and Wi-Fi problems can be told apart in one row.
+- name: Stressed Mac evidence
+  platform: darwin
+  interval: 1800
+  logging: snapshot
+  query: >-
+    SELECT
+      (SELECT days FROM uptime) AS uptime_days,
+      (SELECT current_value FROM system_controls
+         WHERE name = 'kern.memorystatus_vm_pressure_level') AS memory_pressure_level,
+      (SELECT count(*) FROM processes
+         WHERE name LIKE 'Google Chrome Helper (Renderer)%') AS chrome_renderers,
+      (SELECT count(*) FROM processes) AS total_processes;

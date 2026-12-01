@@ -1,0 +1,17 @@
+name: Fleet and audit scripts
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck fleet/api/*.sh macos/*.sh linux/*.sh audit/*.sh tests/test-fleet-and-audit-scripts.sh
+      - name: Validate YAML
+        run: python3 -c "import glob, yaml; [yaml.safe_load(open(f)) for f in glob.glob('fleet/**/*.yml', recursive=True)]"
+      - name: Tests
+        run: sudo ./tests/test-fleet-and-audit-scripts.sh

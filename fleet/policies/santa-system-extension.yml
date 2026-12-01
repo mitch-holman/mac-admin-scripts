@@ -1,0 +1,18 @@
+# Checks the real macOS system extension state instead of looking for an
+# osquery extension file on disk. ZMCG7MLDV9 is North Pole Security's
+# public Apple Developer Team ID.
+- name: Santa system extension installed and enabled
+  platform: darwin
+  critical: false
+  query: >-
+    SELECT 1 FROM system_extensions
+    WHERE identifier = 'com.northpolesec.santa.daemon'
+      AND team_id = 'ZMCG7MLDV9'
+      AND state = 'activated_enabled';
+  description: >-
+    Ensures the Santa (North Pole Security) EndpointSecurity system
+    extension is installed and in the activated_enabled state, which needs
+    a system-extension-policy configuration profile.
+  resolution: >-
+    Click Refetch. If you are still failing after Refetch completes,
+    contact IT.
