@@ -8,8 +8,8 @@ here, or is still a draft.
 
 | Path | What it is | Status |
 | --- | --- | --- |
-| [`fleet/policies/stressed-mac.yml`](fleet/policies/stressed-mac.yml) | osquery policies for uptime, memory pressure, and both together, to tell "slow Mac" apart from "bad Wi-Fi" on call-quality tickets | Draft |
-| [`fleet/reports/stressed-mac-report.yml`](fleet/reports/stressed-mac-report.yml) | Scheduled report collecting uptime, memory pressure and process counts | Draft |
+| [`fleet/policies/stressed-mac.yml`](fleet/policies/stressed-mac.yml) | osquery policies for uptime, memory pressure, and both together, to tell "slow Mac" apart from "bad Wi-Fi" on call-quality tickets | Run as ad hoc queries; not deployed as policies |
+| [`fleet/reports/stressed-mac-report.yml`](fleet/reports/stressed-mac-report.yml) | Scheduled report collecting uptime, memory pressure and process counts | Run ad hoc |
 | [`fleet/reports/failing-batteries.yml`](fleet/reports/failing-batteries.yml) | Daily report of Macs whose battery is not healthy | Used |
 | [`fleet/policies/battery-health.yml`](fleet/policies/battery-health.yml) | Policy version of that report, so Slack and Jira automations can fire | Draft |
 | [`fleet/policies/santa-system-extension.yml`](fleet/policies/santa-system-extension.yml) | Checks the Santa system extension is `activated_enabled`, not just that a file exists | Written for production (confirm) |
@@ -24,7 +24,7 @@ here, or is still a draft.
 ## Results behind this work
 
 - Migration rollout: pilot group first, then about 50 people at one site
-  moved by Oct 19, 2026, with a migration guide, a short 8-step version,
+  moved by Oct 19, 2026, and about 95% of Macs migrated by Dec 2026, with a migration guide, a short 8-step version,
   Slack comms and an automated reminder workflow.
 - GitOps repo: team files for Mac, Ubuntu, Windows, iOS, iPad, servers,
   shared devices, loaner Macs and non-SSO variants, with a global vs.

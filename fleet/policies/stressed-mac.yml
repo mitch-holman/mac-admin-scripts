@@ -1,6 +1,7 @@
 # Fleet policies: separate "memory pressure / long uptime" from "network"
 # when users blame call quality on Wi-Fi. Each policy PASSES when healthy.
-# Status: drafted, not yet confirmed in production.
+# Status: run as ad hoc queries so far (useful data, nothing actionable yet);
+# not deployed as policies.
 - name: Reboot hygiene (uptime under 14 days)
   platform: darwin
   critical: false
