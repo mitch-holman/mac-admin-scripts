@@ -1,0 +1,12 @@
+# Report: log Macs whose battery is not healthy. Reports only log data;
+# Fleet automations (Slack, Jira) fire on POLICIES, so see
+# ../policies/battery-health.yml for the alerting version.
+- name: Failing Batteries
+  description: Reports devices with failing batteries
+  platform: darwin
+  interval: 86400
+  logging: snapshot
+  automations_enabled: false
+  discard_data: true
+  observer_can_run: true
+  query: SELECT * FROM battery WHERE health != 'Good';

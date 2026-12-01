@@ -1,0 +1,13 @@
+# Policy version of the failing-battery report, so Slack and Jira
+# automations can fire (Policies > Manage automations). Use a Jira
+# service account for the integration, not a personal API token.
+# Desktops have no battery row, so NOT EXISTS lets them pass.
+# GUESS: the exact non-"Good" health strings osquery returns were not checked.
+- name: Battery Health Check
+  platform: darwin
+  critical: false
+  query: >-
+    SELECT 1 WHERE NOT EXISTS
+      (SELECT 1 FROM battery WHERE health != 'Good');
+  description: Fails if the Mac has a battery whose health is not Good.
+  resolution: Open a hardware ticket with IT so the battery can be serviced.
